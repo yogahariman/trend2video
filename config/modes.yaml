@@ -1,0 +1,12 @@
+affiliate_review:
+  description: Review produk dengan tujuan konversi affiliate.
+  requires_disclosure: true
+product_review:
+  description: Review produk yang informatif dan seimbang.
+  requires_disclosure: false
+edukasi:
+  description: Konten edukasi yang menggunakan produk sebagai contoh.
+  requires_disclosure: false
+storytelling:
+  description: Cerita pendek dengan produk sebagai bagian dari alur.
+  requires_disclosure: false

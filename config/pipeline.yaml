@@ -1,0 +1,63 @@
+name: affiliate_review
+delivery: telegram
+publishing: manual
+trend_first: true
+interface:
+  default_channel: cli
+  available_channels:
+    - cli
+    - telegram
+    - web
+  web: planned
+  telegram: optional
+  hermes: optional
+approval:
+  channel: telegram
+  require_product_review: true
+  require_script_review: true
+  require_video_review: true
+  publishing: manual
+llm:
+  default_provider: openrouter
+  tasks:
+    trend_discovery:
+      provider: openrouter
+      model: ${OPENROUTER_DISCOVERY_MODEL}
+      fallback: ollama
+    product_matching:
+      provider: openrouter
+      model: ${OPENROUTER_SCRIPT_MODEL}
+      fallback: ollama
+    script_generation:
+      provider: openrouter
+      model: ${OPENROUTER_SCRIPT_MODEL}
+      fallback: ollama
+    storyboard_generation:
+      provider: openrouter
+      model: ${OPENROUTER_SCRIPT_MODEL}
+      fallback: ollama
+    product_image_analysis:
+      provider: openrouter
+      model: ${OPENROUTER_VISION_MODEL}
+      fallback: ollama
+    final_review:
+      provider: manual
+      model: null
+      fallback: null
+video:
+  enabled: false
+  provider: runway
+  fallback_provider: null
+  default_duration_seconds: 20
+  min_duration_seconds: 10
+  max_duration_seconds: 60
+required_product_fields:
+  - name
+  - affiliate_url
+  - images
+ranking:
+  relevance: 0.35
+  commission: 0.20
+  rating: 0.15
+  sales: 0.15
+  visual_potential: 0.15

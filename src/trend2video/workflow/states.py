@@ -1,0 +1,40 @@
+from enum import StrEnum
+
+
+class JobState(StrEnum):
+    DISCOVERED = "DISCOVERED"
+    PRODUCT_PENDING_APPROVAL = "PRODUCT_PENDING_APPROVAL"
+    PRODUCT_APPROVED = "PRODUCT_APPROVED"
+    SCRIPT_PENDING_APPROVAL = "SCRIPT_PENDING_APPROVAL"
+    SCRIPT_APPROVED = "SCRIPT_APPROVED"
+    VIDEO_GENERATING = "VIDEO_GENERATING"
+    VIDEO_PENDING_APPROVAL = "VIDEO_PENDING_APPROVAL"
+    DELIVERED = "DELIVERED"
+    REJECTED = "REJECTED"
+
+
+VALID_TRANSITIONS: dict[JobState, set[JobState]] = {
+    JobState.DISCOVERED: {JobState.PRODUCT_PENDING_APPROVAL},
+    JobState.PRODUCT_PENDING_APPROVAL: {
+        JobState.PRODUCT_APPROVED,
+        JobState.REJECTED,
+    },
+    JobState.PRODUCT_APPROVED: {JobState.SCRIPT_PENDING_APPROVAL},
+    JobState.SCRIPT_PENDING_APPROVAL: {
+        JobState.SCRIPT_APPROVED,
+        JobState.REJECTED,
+    },
+    JobState.SCRIPT_APPROVED: {JobState.VIDEO_GENERATING},
+    JobState.VIDEO_GENERATING: {JobState.VIDEO_PENDING_APPROVAL},
+    JobState.VIDEO_PENDING_APPROVAL: {
+        JobState.DELIVERED,
+        JobState.REJECTED,
+        JobState.VIDEO_GENERATING,
+    },
+    JobState.DELIVERED: set(),
+    JobState.REJECTED: set(),
+}
+
+
+def can_transition(current: JobState, target: JobState) -> bool:
+    return target in VALID_TRANSITIONS[current]

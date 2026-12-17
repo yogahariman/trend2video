@@ -1,0 +1,1 @@
+"""Trend source adapters."""
